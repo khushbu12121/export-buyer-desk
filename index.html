@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export buyer desk</title>
+<meta name="claude:search" content="Export buyer desk is a lead generation dashboard for an export business. A person finds shops by city, imports CSV leads, removes duplicates and invalid emails, sorts business from individual buyers, and prepares personalised outreach emails. White and deep teal, with a pipeline chart, lead table and email composer. A small sales CRM.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="band top"><div><h1>Export buyer desk</h1><p style="margin-top:8px">Find overseas shops, clean the list and email the right buyers.</p><p class="soft" id="sampleNote">The starting leads are fictional samples.</p></div>
+<div class="bars" id="bars"></div></header>
+
+<main><section class="band"><h2>Find buyers</h2>
+<div class="fields"><label>City<select id="city"></select></label>
+<label>Shop type<select id="shops"><option value="interior_decoration|gift">Home decor and gifts</option><option value="esoteric|massage|herbalist">Wellness</option><option value="musical_instrument|music">Music</option><option value="wholesale|trade">Wholesale</option><option value="furniture|lighting">Furniture and lamps</option></select></label>
+<label>Distance<select id="km"><option value="10">10 km</option><option value="20" selected>20 km</option><option value="40">40 km</option></select></label>
+<button class="go" id="find">Find buyers</button></div>
+<div class="row" style="margin-top:14px"><label class="btn" for="csv">Import CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden><button id="add">Add one buyer</button><button id="reset">Load samples again</button></div>
+<form id="addForm" class="fields" hidden><label>Company<input id="aName" required></label><label>Email<input id="aEmail"></label><label>Phone<input id="aPhone"></label><label>City<input id="aCity"></label><button class="go">Save buyer</button></form>
+<p class="note" id="findNote" role="status"></p>
+<p class="soft">Live results come from © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Many shops list a phone or website but no email.</p></section>
+
+<section class="band"><h2>Buyer list</h2>
+<div class="fields"><label>Search<input id="q" type="search"></label>
+<label>Show<select id="show"><option value="all">All buyers</option><option value="ready">Ready to email</option><option value="call">Phone only, call them</option><option value="problem">Email problems</option><option value="individual">Individuals</option><option value="sent">Contacted</option></select></label>
+<button id="pick">Select ready</button><button id="del">Delete selected</button><button id="undo" hidden>Undo</button><button id="exp">Export CSV</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Pick</th><th>Company</th><th>Email</th><th>Phone</th><th>Type</th><th>Fit</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note soft" id="listNote" role="status"></p><button id="more" hidden>Show 50 more</button>
+<textarea id="out" readonly hidden aria-label="CSV text"></textarea>
+<details><summary>Sort buyers with Gemini</summary><p class="soft">Rules sort every buyer first. With your own API key, Gemini can check them again. It receives company name, category and city only. The key is not saved.</p>
+<div class="fields"><label>Gemini API key<input id="gkey" type="password" autocomplete="off"></label><label>Model<input id="gmodel" value="gemini-flash-latest"></label><button id="gem">Sort with Gemini</button></div><p class="note" id="gemNote" role="status"></p></details></section>
+
+<section class="band"><h2>Email buyers</h2>
+<div class="mail"><div>
+<label>Your name<input id="sender" value="Khushbu"></label><label>Your company<input id="company" value="Our export team"></label><label>Product<input id="product" value="handmade singing bowls"></label>
+<label>Subject<input id="subject" value="{product} for {company}"></label>
+<label>Message<textarea id="body">Hi {contact},
+
+I found {company} while looking for shops in {city} that could be a good match for {product}.
+
+We are based in India and supply shops directly. The attached catalogue shows the range. If it fits your store, I can send wholesale prices and sample details.
+
+Would you like me to do that?
+
+Regards,
+{sender}
+{my_company}
+
+If you would rather not hear from us, reply "no" and we will not write again.</textarea></label>
+<p class="soft">Fields you can use: {company} {contact} {city} {product} {sender} {my_company}</p>
+<label>Catalogue PDF<input id="pdf" type="file" accept="application/pdf"></label>
+<label>Test address<input id="testTo" type="email" placeholder="you@gmail.com"></label><p class="soft">While this is filled, every email goes here and no buyer is marked as contacted.</p></div>
+<div><p id="who" class="soft"></p><div class="letter" id="letter"></div>
+<div class="row"><button class="go" id="send">Send with Gmail</button><a class="btn" id="open" target="_blank" rel="noopener">Open in Gmail</a><button id="eml">Save draft with PDF</button></div>
+<div class="row"><button id="mark">Mark as contacted</button><button id="skip">Next buyer</button></div>
+<p class="note" id="mailNote" role="status"></p>
+<details><summary>Connect Gmail</summary><p class="soft">Sending from this page needs a Google OAuth client ID with the Gmail API turned on. Without it, use Open in Gmail or Save draft with PDF.</p><label>Client ID<input id="cid" autocomplete="off"></label></details></div></div></section>
+
+<section class="band"><h2>Email history</h2><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Company</th><th>Email</th><th>Subject</th><th>How</th></tr></thead><tbody id="hist"></tbody></table></div><p class="soft note" id="histNote"></p></section></main>
+<script src="sample.js"></script><script src="logic.js"></script><script src="app.js"></script></body></html>
